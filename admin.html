@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت | یوسف عزیزی</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#091321;color:#fff;font-family:Tahoma,Arial,sans-serif}
+main{max-width:650px;margin:35px auto;background:#142238;padding:25px;border-radius:16px}
+h1{color:#d6b56d;text-align:center;font-size:23px}
+p{color:#c5d0df;line-height:1.8}
+label{display:block;margin-top:18px;margin-bottom:7px}
+input,textarea{width:100%;padding:13px;border:1px solid #40516a;border-radius:8px;background:#091321;color:white;font:inherit}
+textarea{min-height:100px}
+button{width:100%;padding:13px;margin-top:16px;border:0;border-radius:8px;background:#c5a45e;color:#101827;font-weight:bold;font-size:16px;cursor:pointer}
+button.secondary{background:#263c59;color:white}
+.status{margin-top:15px;padding:12px;border-radius:8px;background:#091321;line-height:1.8;overflow-wrap:anywhere}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>پنل مدیریت یوسف عزیزی</h1>
+<p>ورود مدیر و مدیریت اطلاعات وب‌سایت شخصی</p>
+
+<section id="loginBox">
+<label>ایمیل مدیر</label>
+<input id="email" type="email" placeholder="ایمیل حساب Supabase">
+<label>رمز عبور</label>
+<input id="password" type="password" placeholder="رمز عبور">
+<button id="loginBtn">ورود به پنل</button>
+</section>
+
+<section id="adminBox" class="hidden">
+<p id="welcome">ورود موفقیت‌آمیز بود.</p>
+
+<label>شماره تماس</label>
+<input id="phone" placeholder="شماره تماس">
+
+<label>ایمیل عمومی سایت</label>
+<input id="publicEmail" type="email" placeholder="ایمیل سایت">
+
+<label>معرفی کوتاه</label>
+<textarea id="intro" placeholder="متن معرفی سایت"></textarea>
+
+<button id="saveBtn">ذخیره اطلاعات سایت</button>
+
+<h3>مدیریت تصاویر</h3>
+<p>تصویر موردنظر را انتخاب و بارگذاری کن.</p>
+
+<label>لوگوی سایت</label>
+<input id="logoFile" type="file" accept="image/*">
+<button class="secondary" data-upload="logoFile" data-name="logo">بارگذاری لوگو</button>
+
+<label>تصویر پس‌زمینه</label>
+<input id="backgroundFile" type="file" accept="image/*">
+<button class="secondary" data-upload="backgroundFile" data-name="background">بارگذاری پس‌زمینه</button>
+
+<label>تصویر پروفایل</label>
+<input id="profileFile" type="file" accept="image/*">
+<button class="secondary" data-upload="profileFile" data-name="profile">بارگذاری تصویر پروفایل</button>
+
+<div id="status" class="status">پنل آماده است.</div>
+<button id="logoutBtn" class="secondary">خروج از حساب</button>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://pzkgwlzubpalzbjbaftd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uN_PrbgPkd0TccQ0N-g93Q_aj1x6Ed8";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const statusBox = document.getElementById("status");
+function showStatus(message){
+  statusBox.textContent = message;
+}
+
+async function checkAdmin(){
+  const {data:{session}} = await db.auth.getSession();
+  if(!session) return false;
+
+  const {data,error} = await db.rpc("is_site_admin");
+  if(error) throw error;
+  return data === true;
+}
+
+async function loadContent(){
+  const {data,error} = await db
+    .from("site_content")
+    .select("content")
+    .eq("id",1)
+    .single();
+
+  if(error) throw error;
+
+  const content = data.content || {};
+  document.getElementById("phone").value = content.phone || "0751 224 5704";
+  document.getElementById("publicEmail").value = content.email || "yosefazizi557@gmail.com";
+  document.getElementById("intro").value = content.intro || "";
+}
+
+document.getElementById("loginBtn").addEventListener("click", async()=>{
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+    alert("ایمیل و رمز عبور را وارد کن.");
+    return;
+  }
+
+  showLoginStatus("در حال بررسی اطلاعات...");
+  const {error} = await db.auth.signInWithPassword({email,password});
