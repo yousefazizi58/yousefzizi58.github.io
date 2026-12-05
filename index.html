@@ -1,479 +1,396 @@
-[12/5/2026 9:47 AM] A Azizi: <!DOCTYPE html>
+[12/5/2026 9:59 AM] A Azizi: <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="یوسف عزیزی؛ فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی.">
-  <meta name="theme-color" content="#080d19">
-  <title>یوسف عزیزی | وب‌سایت شخصی</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="یوسف عزیزی؛ برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی.">
+<meta name="theme-color" content="#080d19">
+<title>یوسف عزیزی | وب‌سایت شخصی</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #080d19;
-      color: #f4f4f4;
-      line-height: 1.9;
-    }
-
-    header {
-      min-height: 82px;
-      padding: 12px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      background: #0b1222;
-      border-bottom: 1px solid rgba(218,177,94,.3);
-      position: relative;
-      z-index: 5;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #e8c477;
-      font-size: 20px;
-      font-weight: bold;
-    }
-
-    .brand img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    select {
-      background: #151f32;
-      color: #f5d58e;
-      border: 1px solid #b9944e;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .hero {
-      min-height: 650px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 55px 7%;
-      overflow: hidden;
-      background: #101827;
-    }
-
-    .hero-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      z-index: 0;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(5, 10, 20, .32);
-      z-index: 1;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: min(700px, 100%);
-      padding: 35px;
-      text-align: center;
-      background: rgba(7, 13, 25, .72);
-      border: 1px solid rgba(226, 190, 112, .5);
-      border-radius: 18px;
-      box-shadow: 0 15px 55px rgba(0,0,0,.35);
-      backdrop-filter: blur(5px);
-    }
-
-    h1 {
-      color: #f0cc7d;
-      font-size: clamp(34px, 6vw, 55px);
-      margin-bottom: 15px;
-    }
-
-    .hero-content p {
-      font-size: 18px;
-      color: #f1f1f1;
-      margin-bottom: 24px;
-    }
-
-    .gold-line {
-      width: 85px;
-      height: 3px;
-      background: #d7b365;
-      margin: 0 auto 22px;
-      border-radius: 5px;
-    }
-
-    .button {
-      display: inline-block;
-      text-decoration: none;
-      background: #d8b66d;
-      color: #111827;
-      padding: 11px 25px;
-      border-radius: 8px;
-      font-weight: bold;
-      transition: .3s;
-    }
-
-    .button:hover {
-      background: #f0d493;
-      transform: translateY(-2px);
-    }
-
-    section {
-      padding: 75px 8%;
-    }
-
-    .section-title {
-      text-align: center;
-      color: #e6c276;
-      font-size: 29px;
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      text-align: center;
-      color: #aeb8ca;
-      margin-bottom: 38px;
-    }
-
-    .about {
-      max-width: 900px;
-      margin: auto;
-      text-align: center;
-      color: #d6dce8;
-      font-size: 17px;
-    }
-
-    .services {
-      background: #0d1525;
-      border-top: 1px solid rgba(218,177,94,.15);
-      border-bottom: 1px solid rgba(218,177,94,.15);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 20px;
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    .card {
-      background: #131f33;
-      border: 1px solid rgba(218,177,94,.25);
-      border-radius: 14px;
-      padding: 27px 20px;
-      text-align: center;
-      transition: .3s;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: #d8b66d;
-    }
-
-    .card .symbol {
-      font-size: 34px;
-      margin-bottom: 12px;
-    }
-[12/5/2026 9:47 AM] A Azizi: .card h3 {
-      color: #e9c77e;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: #b8c2d3;
-      font-size: 14px;
-    }
-
-    .contact {
-      text-align: center;
-    }
-
-    .contact-info {
-      max-width: 550px;
-      margin: auto;
-      padding: 28px;
-      background: #131f33;
-      border: 1px solid rgba(218,177,94,.3);
-      border-radius: 14px;
-    }
-
-    .contact-info p {
-      margin: 12px 0;
-      color: #e6e9ef;
-      direction: ltr;
-      overflow-wrap: anywhere;
-    }
-
-    .contact-info a {
-      color: #e8c477;
-      text-decoration: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 22px;
-      color: #9da9bb;
-      background: #060a13;
-      border-top: 1px solid rgba(218,177,94,.2);
-      font-size: 13px;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-      }
-
-      .hero {
-        min-height: 570px;
-        padding: 30px 5%;
-      }
-
-      .hero-content {
-        padding: 25px 18px;
-      }
-
-      .hero-content p {
-        font-size: 15px;
-      }
-
-      section {
-        padding: 55px 6%;
-      }
-    }
-  </style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#080d19;
+  color:#f5f5f5;
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.9;
+}
+header{
+  min-height:75px;
+  padding:10px 7%;
+  background:#0c1423;
+  border-bottom:1px solid #8d713d;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#e8c477;
+  font-size:19px;
+  font-weight:bold;
+}
+.brand img{
+  width:46px;
+  height:46px;
+  object-fit:contain;
+  border-radius:8px;
+}
+select{
+  background:#182338;
+  color:#f1d28e;
+  border:1px solid #b9944e;
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:14px;
+}
+.hero{
+  position:relative;
+  width:100%;
+  min-height:650px;
+  height:calc(100vh - 75px);
+  max-height:900px;
+  background:#101827;
+  overflow:hidden;
+}
+.hero-photo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.hero-shade{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(4,8,16,.04) 35%,
+    rgba(4,8,16,.15) 65%,
+    rgba(4,8,16,.83) 100%
+  );
+}
+.hero-caption{
+  position:absolute;
+  bottom:35px;
+  right:7%;
+  left:7%;
+  text-align:center;
+  z-index:2;
+  padding:15px;
+}
+.hero-caption h1{
+  font-size:clamp(34px,6vw,56px);
+  color:#f1ce81;
+  text-shadow:0 3px 12px #000;
+  margin-bottom:8px;
+}
+.hero-caption p{
+  color:#fff;
+  font-size:clamp(14px,2.5vw,19px);
+  text-shadow:0 2px 8px #000;
+}
+.gold-line{
+  height:3px;
+  width:75px;
+  background:#d8b66d;
+  margin:0 auto 15px;
+}
+.button{
+  display:inline-block;
+  margin-top:17px;
+  padding:10px 27px;
+  border-radius:8px;
+  background:#d8b66d;
+  color:#101827;
+  text-decoration:none;
+  font-weight:bold;
+}
+.button:hover{background:#f1d797}
+section{padding:65px 7%}
+.section-title{
+  text-align:center;
+  color:#e8c477;
+  font-size:28px;
+  margin-bottom:10px;
+}
+.subtitle{
+  text-align:center;
+  color:#aeb8ca;
+  margin-bottom:35px;
+}
+.about{
+  max-width:850px;
+  text-align:center;
+  margin:auto;
+  color:#d8deea;
+  font-size:17px;
+}
+.services{
+  background:#0d1525;
+  border-top:1px solid #26344b;
+  border-bottom:1px solid #26344b;
+}
+.cards{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;
+}
+.card{
+  background:#142138;
+  border:1px solid rgba(216,182,109,.3);
+  border-radius:13px;
+  padding:25px 17px;
+  text-align:center;
+  transition:.25s;
+}
+.card:hover{
+  transform:translateY(-5px);
+  border-color:#d8b66d;
+}
+.symbol{font-size:32px}
+.card h3{color:#e8c477;margin:8px 0}
+.card p{color:#b8c2d3;font-size:14px}
+.contact{text-align:center}
+.contact-box{
+  max-width:550px;
+  margin:auto;
+  padding:25px;
+  background:#142138;
+  border:1px solid rgba(216,182,109,.3);
+  border-radius:13px;
+}
+.contact-box p{
+  margin:12px 0;
+  direction:ltr;
+  overflow-wrap:anywhere;
+}
+.contact-box a{color:#e8c477;text-decoration:none}
+footer{
+  background:#050912;
+  border-top:1px solid #26344b;
+  padding:22px;
+  text-align:center;
+  color:#9da9bb;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{padding:10px 4%}
+  .brand{font-size:16px}
+  .hero{min-height:560px;height:75vh}
+  .hero-caption{bottom:20px;right:3%;left:3%}
+  section{padding:48px 5%}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="brand">
-      <img src="logo.png.jpg" alt="لوگوی شخصی یوسف عزیزی">
-      <span data-i="brand">وب‌سایت شخصی</span>
+<header>
+  <div class="brand">
+    <img src="logo.png.jpg" alt="لوگوی یوسف عزیزی">
+    <span data-i="brand">وب‌سایت شخصی</span>
+  </div>
+
+  <select id="language" aria-label="انتخاب زبان">
+    <option value="fa">فارسی</option>
+    <option value="ar">العربية</option>
+    <option value="ku">کوردی</option>
+    <option value="en">English</option>
+  </select>
+</header>
+
+<main>
+[12/5/2026 9:59 AM] A Azizi: <div class="hero">
+  <img class="hero-photo" src="background.jpg" alt="تصویر یوسف عزیزی">
+  <div class="hero-shade"></div>
+
+  <div class="hero-caption">
+    <div class="gold-line"></div>
+    <h1 data-i="name">یوسف عزیزی</h1>
+    <p data-i="description">فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی</p>
+    <a href="#contact" class="button" data-i="contactButton">ارتباط با من</a>
+  </div>
+</div>
+
+<section id="about">
+  <h2 class="section-title" data-i="aboutTitle">درباره من</h2>
+  <p class="subtitle" data-i="aboutSubtitle">معرفی و حوزه‌های فعالیت</p>
+  <div class="about">
+    <p data-i="aboutText">
+      یوسف عزیزی؛ فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی وب‌سایت و پروژه‌های دیجیتال.
+    </p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2 class="section-title" data-i="servicesTitle">حوزه‌های فعالیت</h2>
+  <p class="subtitle" data-i="servicesSubtitle">زمینه‌های تخصصی و کاری</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="symbol">⌨️</div>
+      <h3 data-i="programming">برنامه‌نویسی</h3>
+      <p data-i="programmingText">برنامه‌نویسی و کدنویسی</p>
     </div>
+    <div class="card">
+      <div class="symbol">🐍</div>
+      <h3>Python</h3>
+      <p data-i="pythonText">توسعه پروژه‌های پایتون</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🐧</div>
+      <h3>Linux</h3>
+      <p data-i="linuxText">کار با سیستم‌عامل لینوکس</p>
+    </div>
+    <div class="card">
+      <div class="symbol">📱</div>
+      <h3>Termux</h3>
+      <p data-i="termuxText">ابزارهای خط فرمان و ترموکس</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🎨</div>
+      <h3 data-i="design">طراحی</h3>
+      <p data-i="designText">طراحی وب‌سایت و رابط کاربری</p>
+    </div>
+  </div>
+</section>
 
-    <select id="language" aria-label="انتخاب زبان">
-      <option value="fa">فارسی</option>
-      <option value="ar">العربية</option>
-      <option value="ku">کوردی</option>
-      <option value="en">English</option>
-    </select>
-  </header>
+<section class="contact" id="contact">
+  <h2 class="section-title" data-i="contactTitle">ارتباط با من</h2>
+  <p class="subtitle" data-i="contactSubtitle">راه‌های ارتباطی</p>
+  <div class="contact-box">
+    <p>Phone: <a href="tel:07512245704">0751 224 5704</a></p>
+    <p>Email: <a href="mailto:yosefazizi557@gmail.com">yosefazizi557@gmail.com</a></p>
+  </div>
+</section>
 
-  <main>
-    <section class="hero">
-      <img class="hero-photo" src="background.jpg" alt="تصویر شخصی یوسف عزیزی">
-      <div class="hero-overlay"></div>
+</main>
 
-      <div class="hero-content">
-        <div class="gold-line"></div>
-        <h1 data-i="name">یوسف عزیزی</h1>
-        <p data-i="description">
-          فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی
-        </p>
-        <a class="button" href="#contact" data-i="contactButton">ارتباط با من</a>
-      </div>
-    </section>
+<footer>
+  <span data-i="footer">تمام حقوق محفوظ است</span>
+  © <span id="year"></span> - Yousef Azizi
+</footer>
 
-    <section id="about">
-      <h2 class="section-title" data-i="aboutTitle">درباره من</h2>
-      <p class="section-subtitle" data-i="aboutSubtitle">معرفی و حوزه‌های فعالیت</p>
-      <div class="about">
-        <p data-i="aboutText">
-          یوسف عزیزی؛ فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی وب‌سایت و پروژه‌های دیجیتال.
-        </p>
-      </div>
-    </section>
+<script>
+const translations={
+fa:{
+brand:"وب‌سایت شخصی",
+name:"یوسف عزیزی",
+description:"فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی",
+contactButton:"ارتباط با من",
+aboutTitle:"درباره من",
+aboutSubtitle:"معرفی و حوزه‌های فعالیت",
+aboutText:"یوسف عزیزی؛ فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی وب‌سایت و پروژه‌های دیجیتال.",
+servicesTitle:"حوزه‌های فعالیت",
+servicesSubtitle:"زمینه‌های تخصصی و کاری",
+programming:"برنامه‌نویسی",
+programmingText:"برنامه‌نویسی و کدنویسی",
+pythonText:"توسعه پروژه‌های پایتون",
+linuxText:"کار با سیستم‌عامل لینوکس",
+termuxText:"ابزارهای خط فرمان و ترموکس",
+design:"طراحی",
+designText:"طراحی وب‌سایت و رابط کاربری",
+contactTitle:"ارتباط با من",
+contactSubtitle:"راه‌های ارتباطی",
+footer:"تمام حقوق محفوظ است"
+},
+ar:{
+brand:"الموقع الشخصي",
+name:"يوسف عزيزي",
+description:"العمل في مجال البرمجة وكتابة الأكواد وبايثون ولينكس وترموكس والتصميم",
+contactButton:"تواصل معي",
+aboutTitle:"من أنا",
+aboutSubtitle:"التعريف ومجالات العمل",
+aboutText:"يوسف عزيزي؛ العمل في مجال البرمجة وبايثون ولينكس وترموكس وتصميم المواقع والمشاريع الرقمية.",
+servicesTitle:"مجالات العمل",
+servicesSubtitle:"المجالات التقنية والمهنية",
+programming:"البرمجة",
+programmingText:"البرمجة وكتابة الأكواد",
+pythonText:"تطوير مشاريع بايثون",
+linuxText:"العمل مع نظام لينكس",
+termuxText:"أدوات سطر الأوامر وترموكس",
+design:"التصميم",
+designText:"تصميم المواقع وواجهات المستخدم",
+contactTitle:"تواصل معي",
+contactSubtitle:"طرق التواصل",
+footer:"جميع الحقوق محفوظة"
+[12/5/2026 9:59 AM] A Azizi: },
+ku:{
+brand:"ماڵپەڕی کەسی",
+name:"یوسف عەزیزی",
+description:"چالاکی لە بواری بەرنامەنووسی و کۆدنووسی، پایتۆن، لینوکس، تێرمۆکس و دیزاین",
+contactButton:"پەیوەندیم پێوە بکە",
+aboutTitle:"دەربارەی من",
+aboutSubtitle:"ناسین و بوارەکانی چالاکی",
+aboutText:"یوسف عەزیزی؛ چالاکی لە بواری بەرنامەنووسی و کۆدنووسی، پایتۆن، لینوکس، تێرمۆکس و دیزاینی ماڵپەڕ و پڕۆژە دیجیتاڵییەکان.",
+servicesTitle:"بوارەکانی چالاکی",
+servicesSubtitle:"بوارە تەکنیکی و پیشەییەکان",
+programming:"بەرنامەنووسی",
+programmingText:"بەرنامەنووسی و کۆدنووسی",
+pythonText:"پەرەپێدانی پڕۆژەکانی پایتۆن",
+linuxText:"کارکردن لەگەڵ لینوکس",
+termuxText:"ئامرازەکانی هێڵی فەرمان و تێرمۆکس",
+design:"دیزاین",
+designText:"دیزاینی ماڵپەڕ و ڕووکار",
+contactTitle:"پەیوەندی",
+contactSubtitle:"ڕێگاکانی پەیوەندی",
+footer:"هەموو مافەکان پارێزراون"
+},
+en:{
+brand:"Personal Website",
+name:"Yousef Azizi",
+description:"Working in programming and coding, Python, Linux, Termux, and design",
+contactButton:"Contact Me",
+aboutTitle:"About Me",
+aboutSubtitle:"Introduction and areas of work",
+aboutText:"Yousef Azizi; working in programming, Python, Linux, Termux, website design, and digital projects.",
+servicesTitle:"Areas of Work",
+servicesSubtitle:"Technical and professional fields",
+programming:"Programming",
+programmingText:"Programming and coding",
+pythonText:"Python project development",
+linuxText:"Working with Linux systems",
+termuxText:"Command-line tools and Termux",
+design:"Design",
+designText:"Website and user interface design",
+contactTitle:"Contact Me",
+contactSubtitle:"Contact information",
+footer:"All rights reserved"
+}
+};
 
-    <section class="services" id="services">
-      <h2 class="section-title" data-i="servicesTitle">حوزه‌های فعالیت</h2>
-      <p class="section-subtitle" data-i="servicesSubtitle">زمینه‌های تخصصی و کاری</p>
+const languageSelect=document.getElementById("language");
 
-      <div class="cards">
-        <div class="card">
-          <div class="symbol">⌨️</div>
-          <h3 data-i="programming">برنامه‌نویسی</h3>
-          <p data-i="programmingText">برنامه‌نویسی و کدنویسی</p>
-        </div>
+function setLanguage(lang){
+  const words=translations[lang]||translations.fa;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="en"?"ltr":"rtl";
 
-        <div class="card">
-          <div class="symbol">🐍</div>
-          <h3>Python</h3>
-          <p data-i="pythonText">توسعه و اجرای پروژه‌های پایتون</p>
-        </div>
-
-        <div class="card">
-          <div class="symbol">🐧</div>
-          <h3>Linux</h3>
-          <p data-i="linuxText">کار با سیستم‌عامل لینوکس</p>
-        </div>
-
-        <div class="card">
-          <div class="symbol">📱</div>
-          <h3>Termux</h3>
-          <p data-i="termuxText">ابزارهای خط فرمان و محیط ترموکس</p>
-        </div>
-
-        <div class="card">
-          <div class="symbol">🎨</div>
-          <h3 data-i="design">طراحی</h3>
-          <p data-i="designText">طراحی وب‌سایت و رابط کاربری</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <h2 class="section-title" data-i="contactTitle">ارتباط با من</h2>
-      <p class="section-subtitle" data-i="contactSubtitle">راه‌های ارتباطی</p>
-
-      <div class="contact-info">
-        <p>Phone: <a href="tel:07512245704">0751 224 5704</a></p>
-        <p>Email: <a href="mailto:yosefazizi557@gmail.com">yosefazizi557@gmail.com</a></p>
-      </div>
-    </section>
-  </main>
-[12/5/2026 9:47 AM] A Azizi: <footer>
-    <span data-i="footer">تمام حقوق محفوظ است</span>
-    © <span id="year"></span> - Yousef Azizi
-  </footer>
-
-  <script>
-    const translations = {
-      fa: {
-        brand: "وب‌سایت شخصی",
-        name: "یوسف عزیزی",
-        description: "فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی",
-        contactButton: "ارتباط با من",
-        aboutTitle: "درباره من",
-        aboutSubtitle: "معرفی و حوزه‌های فعالیت",
-        aboutText: "یوسف عزیزی؛ فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی وب‌سایت و پروژه‌های دیجیتال.",
-        servicesTitle: "حوزه‌های فعالیت",
-        servicesSubtitle: "زمینه‌های تخصصی و کاری",
-        programming: "برنامه‌نویسی",
-        programmingText: "برنامه‌نویسی و کدنویسی",
-        pythonText: "توسعه و اجرای پروژه‌های پایتون",
-        linuxText: "کار با سیستم‌عامل لینوکس",
-        termuxText: "ابزارهای خط فرمان و محیط ترموکس",
-        design: "طراحی",
-        designText: "طراحی وب‌سایت و رابط کاربری",
-        contactTitle: "ارتباط با من",
-        contactSubtitle: "راه‌های ارتباطی",
-        footer: "تمام حقوق محفوظ است"
-      },
-      ar: {
-        brand: "الموقع الشخصي",
-        name: "يوسف عزيزي",
-        description: "العمل في مجال البرمجة وكتابة الأكواد وبايثون ولينكس وترموكس والتصميم",
-        contactButton: "تواصل معي",
-        aboutTitle: "من أنا",
-        aboutSubtitle: "التعريف ومجالات العمل",
-        aboutText: "يوسف عزيزي؛ العمل في مجال البرمجة وكتابة الأكواد وبايثون ولينكس وترموكس وتصميم المواقع والمشاريع الرقمية.",
-        servicesTitle: "مجالات العمل",
-        servicesSubtitle: "المجالات التقنية والمهنية",
-        programming: "البرمجة",
-        programmingText: "البرمجة وكتابة الأكواد",
-        pythonText: "تطوير وتنفيذ مشاريع بايثون",
-        linuxText: "العمل مع نظام لينكس",
-        termuxText: "أدوات سطر الأوامر وبيئة ترموكس",
-        design: "التصميم",
-        designText: "تصميم المواقع وواجهات المستخدم",
-        contactTitle: "تواصل معي",
-        contactSubtitle: "طرق التواصل",
-        footer: "جميع الحقوق محفوظة"
-      },
-      ku: {
-        brand: "ماڵپەڕی کەسی",
-        name: "یوسف عەزیزی",
-        description: "چالاکی لە بواری بەرنامەنووسی و کۆدنووسی، پایتۆن، لینوکس، تێرمۆکس و دیزاین",
-        contactButton: "پەیوەندیم پێوە بکە",
-        aboutTitle: "دەربارەی من",
-        aboutSubtitle: "ناسین و بوارەکانی چالاکی",
-        aboutText: "یوسف عەزیزی؛ چالاکی لە بواری بەرنامەنووسی و کۆدنووسی، پایتۆن، لینوکس، تێرمۆکس و دیزاینی ماڵپەڕ و پڕۆژە دیجیتاڵییەکان.",
-        servicesTitle: "بوارەکانی چالاکی",
-        servicesSubtitle: "بوارە تەکنیکی و پیشەییەکان",
-        programming: "بەرنامەنووسی",
-        programmingText: "بەرنامەنووسی و کۆدنووسی",
-        pythonText: "پەرەپێدان و جێبەجێکردنی پڕۆژەکانی پایتۆن",
-        linuxText: "کارکردن لەگەڵ سیستەمی لینوکس",
-        termuxText: "ئامرازەکانی هێڵی فەرمان و ژینگەی تێرمۆکس",
-        design: "دیزاین",
-        designText: "دیزاینی ماڵپەڕ و ڕووکار",
-        contactTitle: "پەیوەندی",
-        contactSubtitle: "ڕێگاکانی پەیوەندی",
-        footer: "هەموو مافەکان پارێزراون"
-      },
-      en: {
-        brand: "Personal Website",
-        name: "Yousef Azizi",
-        description: "Working in programming and coding, Python, Linux, Termux, and design",
-        contactButton: "Contact Me",
-        aboutTitle: "About Me",
-        aboutSubtitle: "Introduction and areas of work",
-        aboutText: "Yousef Azizi; working in programming and coding, Python, Linux, Termux, website design, and digital projects.",
-        servicesTitle: "Areas of Work",
-        servicesSubtitle: "Technical and professional fields",
-        programming: "Programming",
-        programmingText: "Programming and coding",
-        pythonText: "Python project development",
-        linuxText: "Working with Linux operating systems",
-        termuxText: "Command-line tools and Termux environment",
-        design: "Design",
-        designText: "Website and user interface design",
-        contactTitle: "Contact Me",
-        contactSubtitle: "Contact information",
-        footer: "All rights reserved"
-      }
-    };
-[12/5/2026 9:47 AM] A Azizi: const languageSelect = document.getElementById("language");
-
-    function setLanguage(lang) {
-      const words = translations[lang] || translations.fa;
-
-      document.documentElement.lang = lang;
-      document.documentElement.dir = (lang === "en") ? "ltr" : "rtl";
-
-      document.querySelectorAll("[data-i]").forEach(element => {
-        const key = element.getAttribute("data-i");
-        if (words[key]) {
-          element.textContent = words[key];
-        }
-      });
-
-      languageSelect.value = lang;
+  document.querySelectorAll("[data-i]").forEach(element=>{
+    const key=element.getAttribute("data-i");
+    if(Object.prototype.hasOwnProperty.call(words,key)){
+      element.textContent=words[key];
     }
+  });
 
-    languageSelect.addEventListener("change", function () {
-      setLanguage(this.value);
-    });
+  languageSelect.value=lang;
+}
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+languageSelect.addEventListener("change",event=>{
+  setLanguage(event.target.value);
+});
 
-    setLanguage("fa");
-  </script>
+document.getElementById("year").textContent=new Date().getFullYear();
+setLanguage("fa");
+</script>
 
 </body>
 </html>
