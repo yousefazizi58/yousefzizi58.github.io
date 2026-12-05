@@ -279,16 +279,16 @@ footer{
   © <span id="year"></span> - Yousef Azizi
 </footer>
 
-<script>
-const translations={
-fa:{
+[12/5/2026 10:35 AM] A Azizi: <script>
+const translations = {
+fa: {
 brand:"وب‌سایت شخصی",
 name:"یوسف عزیزی",
 description:"فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی",
 contactButton:"ارتباط با من",
 aboutTitle:"درباره من",
 aboutSubtitle:"معرفی و حوزه‌های فعالیت",
-aboutText:"یوسف عزیزی؛ فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی وب‌سایت و پروژه‌های دیجیتال.",
+aboutText:"یوسف عزیزی؛ فعالیت در حوزه برنامه‌نویسی، پایتون، لینوکس، ترموکس و طراحی وب‌سایت.",
 servicesTitle:"حوزه‌های فعالیت",
 servicesSubtitle:"زمینه‌های تخصصی و کاری",
 programming:"برنامه‌نویسی",
@@ -302,14 +302,14 @@ contactTitle:"ارتباط با من",
 contactSubtitle:"راه‌های ارتباطی",
 footer:"تمام حقوق محفوظ است"
 },
-ar:{
+ar: {
 brand:"الموقع الشخصي",
 name:"يوسف عزيزي",
 description:"العمل في مجال البرمجة وكتابة الأكواد وبايثون ولينكس وترموكس والتصميم",
 contactButton:"تواصل معي",
 aboutTitle:"من أنا",
 aboutSubtitle:"التعريف ومجالات العمل",
-aboutText:"يوسف عزيزي؛ العمل في مجال البرمجة وبايثون ولينكس وترموكس وتصميم المواقع والمشاريع الرقمية.",
+aboutText:"يوسف عزيزي؛ العمل في مجال البرمجة وبايثون ولينكس وترموكس وتصميم المواقع.",
 servicesTitle:"مجالات العمل",
 servicesSubtitle:"المجالات التقنية والمهنية",
 programming:"البرمجة",
@@ -322,15 +322,15 @@ designText:"تصميم المواقع وواجهات المستخدم",
 contactTitle:"تواصل معي",
 contactSubtitle:"طرق التواصل",
 footer:"جميع الحقوق محفوظة"
-[12/5/2026 9:59 AM] A Azizi: },
-ku:{
+},
+ku: {
 brand:"ماڵپەڕی کەسی",
 name:"یوسف عەزیزی",
 description:"چالاکی لە بواری بەرنامەنووسی و کۆدنووسی، پایتۆن، لینوکس، تێرمۆکس و دیزاین",
 contactButton:"پەیوەندیم پێوە بکە",
 aboutTitle:"دەربارەی من",
 aboutSubtitle:"ناسین و بوارەکانی چالاکی",
-aboutText:"یوسف عەزیزی؛ چالاکی لە بواری بەرنامەنووسی و کۆدنووسی، پایتۆن، لینوکس، تێرمۆکس و دیزاینی ماڵپەڕ و پڕۆژە دیجیتاڵییەکان.",
+aboutText:"یوسف عەزیزی؛ چالاکی لە بواری بەرنامەنووسی، پایتۆن، لینوکس، تێرمۆکس و دیزاینی ماڵپەڕ.",
 servicesTitle:"بوارەکانی چالاکی",
 servicesSubtitle:"بوارە تەکنیکی و پیشەییەکان",
 programming:"بەرنامەنووسی",
@@ -344,7 +344,7 @@ contactTitle:"پەیوەندی",
 contactSubtitle:"ڕێگاکانی پەیوەندی",
 footer:"هەموو مافەکان پارێزراون"
 },
-en:{
+en: {
 brand:"Personal Website",
 name:"Yousef Azizi",
 description:"Working in programming and coding, Python, Linux, Termux, and design",
@@ -367,37 +367,167 @@ footer:"All rights reserved"
 }
 };
 
-const languageSelect=document.getElementById("language");
+function setLanguage(lang) {
+  const words = translations[lang] || translations.fa;
 
-function setLanguage(lang){
-  const words=translations[lang]||translations.fa;
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="en"?"ltr":"rtl";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
 
-  document.querySelectorAll("[data-i]").forEach(element=>{
-    const key=element.getAttribute("data-i");
-    if(Object.prototype.hasOwnProperty.call(words,key)){
-      element.textContent=words[key];
+  document.querySelectorAll("[data-i]").forEach(function(element) {
+    const key = element.getAttribute("data-i");
+
+    if (words[key] !== undefined) {
+      element.textContent = words[key];
     }
   });
 
-  languageSelect.value=lang;
+  const selector = document.getElementById("language");
+  if (selector) {
+    selector.value = lang;
+  }
 }
 
-languageSelect.onchange = function () {
-  const selectedLanguage = this.value;
-  setLanguage(selectedLanguage);
+document.addEventListener("DOMContentLoaded", function() {
+  const selector = document.getElementById("language");
+
+  if (!selector) return;
+
+  selector.addEventListener("change", function() {
+    setLanguage(this.value);
+  });
+
+  selector.addEventListener("input", function() {
+    setLanguage(this.value);
+  });
+
+  setLanguage("fa");
+});
+
+</script>
+[12/5/2026 10:37 AM] A Azizi: <script>
+const translations = {
+fa: {
+brand:"وب‌سایت شخصی",
+name:"یوسف عزیزی",
+description:"فعالیت در حوزه برنامه‌نویسی و کدنویسی، پایتون، لینوکس، ترموکس و طراحی",
+contactButton:"ارتباط با من",
+aboutTitle:"درباره من",
+aboutSubtitle:"معرفی و حوزه‌های فعالیت",
+aboutText:"یوسف عزیزی؛ فعالیت در حوزه برنامه‌نویسی، پایتون، لینوکس، ترموکس و طراحی وب‌سایت.",
+servicesTitle:"حوزه‌های فعالیت",
+servicesSubtitle:"زمینه‌های تخصصی و کاری",
+programming:"برنامه‌نویسی",
+programmingText:"برنامه‌نویسی و کدنویسی",
+pythonText:"توسعه پروژه‌های پایتون",
+linuxText:"کار با سیستم‌عامل لینوکس",
+termuxText:"ابزارهای خط فرمان و ترموکس",
+design:"طراحی",
+designText:"طراحی وب‌سایت و رابط کاربری",
+contactTitle:"ارتباط با من",
+contactSubtitle:"راه‌های ارتباطی",
+footer:"تمام حقوق محفوظ است"
+},
+ar: {
+brand:"الموقع الشخصي",
+name:"يوسف عزيزي",
+description:"العمل في مجال البرمجة وكتابة الأكواد وبايثون ولينكس وترموكس والتصميم",
+contactButton:"تواصل معي",
+aboutTitle:"من أنا",
+aboutSubtitle:"التعريف ومجالات العمل",
+aboutText:"يوسف عزيزي؛ العمل في مجال البرمجة وبايثون ولينكس وترموكس وتصميم المواقع.",
+servicesTitle:"مجالات العمل",
+servicesSubtitle:"المجالات التقنية والمهنية",
+programming:"البرمجة",
+programmingText:"البرمجة وكتابة الأكواد",
+pythonText:"تطوير مشاريع بايثون",
+linuxText:"العمل مع نظام لينكس",
+termuxText:"أدوات سطر الأوامر وترموكس",
+design:"التصميم",
+designText:"تصميم المواقع وواجهات المستخدم",
+contactTitle:"تواصل معي",
+contactSubtitle:"طرق التواصل",
+footer:"جميع الحقوق محفوظة"
+},
+ku: {
+brand:"ماڵپەڕی کەسی",
+name:"یوسف عەزیزی",
+description:"چالاکی لە بواری بەرنامەنووسی و کۆدنووسی، پایتۆن، لینوکس، تێرمۆکس و دیزاین",
+contactButton:"پەیوەندیم پێوە بکە",
+aboutTitle:"دەربارەی من",
+aboutSubtitle:"ناسین و بوارەکانی چالاکی",
+aboutText:"یوسف عەزیزی؛ چالاکی لە بواری بەرنامەنووسی، پایتۆن، لینوکس، تێرمۆکس و دیزاینی ماڵپەڕ.",
+servicesTitle:"بوارەکانی چالاکی",
+servicesSubtitle:"بوارە تەکنیکی و پیشەییەکان",
+programming:"بەرنامەنووسی",
+programmingText:"بەرنامەنووسی و کۆدنووسی",
+pythonText:"پەرەپێدانی پڕۆژەکانی پایتۆن",
+linuxText:"کارکردن لەگەڵ لینوکس",
+termuxText:"ئامرازەکانی هێڵی فەرمان و تێرمۆکس",
+design:"دیزاین",
+designText:"دیزاینی ماڵپەڕ و ڕووکار",
+contactTitle:"پەیوەندی",
+contactSubtitle:"ڕێگاکانی پەیوەندی",
+footer:"هەموو مافەکان پارێزراون"
+},
+en: {
+brand:"Personal Website",
+name:"Yousef Azizi",
+description:"Working in programming and coding, Python, Linux, Termux, and design",
+contactButton:"Contact Me",
+aboutTitle:"About Me",
+aboutSubtitle:"Introduction and areas of work",
+aboutText:"Yousef Azizi; working in programming, Python, Linux, Termux, website design, and digital projects.",
+servicesTitle:"Areas of Work",
+servicesSubtitle:"Technical and professional fields",
+programming:"Programming",
+programmingText:"Programming and coding",
+pythonText:"Python project development",
+linuxText:"Working with Linux systems",
+termuxText:"Command-line tools and Termux",
+design:"Design",
+designText:"Website and user interface design",
+contactTitle:"Contact Me",
+contactSubtitle:"Contact information",
+footer:"All rights reserved"
+}
 };
 
-languageSelect.addEventListener("input", function () {
-  setLanguage(this.value);
-});
-  setLanguage(event.target.value);
+function setLanguage(lang) {
+  const words = translations[lang] || translations.fa;
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+
+  document.querySelectorAll("[data-i]").forEach(function(element) {
+    const key = element.getAttribute("data-i");
+
+    if (words[key] !== undefined) {
+      element.textContent = words[key];
+    }
+  });
+
+  const selector = document.getElementById("language");
+  if (selector) {
+    selector.value = lang;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  const selector = document.getElementById("language");
+
+  if (!selector) return;
+
+  selector.addEventListener("change", function() {
+    setLanguage(this.value);
+  });
+
+  selector.addEventListener("input", function() {
+    setLanguage(this.value);
+  });
+
+  setLanguage("fa");
 });
 
-document.getElementById("year").textContent=new Date().getFullYear();
-setLanguage("fa");
 </script>
-
 </body>
 </html>
