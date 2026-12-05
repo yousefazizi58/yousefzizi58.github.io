@@ -1,5 +1,31 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
+  <style>
+body {
+  background-image: url('background.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 19, 33, 0.72);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.site-logo {
+  display: block;
+  width: 160px;
+  max-width: 60%;
+  height: auto;
+  margin: 15px auto;
+}
+</style>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
