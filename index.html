@@ -384,7 +384,14 @@ function setLanguage(lang){
   languageSelect.value=lang;
 }
 
-languageSelect.addEventListener("change",event=>{
+languageSelect.onchange = function () {
+  const selectedLanguage = this.value;
+  setLanguage(selectedLanguage);
+};
+
+languageSelect.addEventListener("input", function () {
+  setLanguage(this.value);
+});
   setLanguage(event.target.value);
 });
 
