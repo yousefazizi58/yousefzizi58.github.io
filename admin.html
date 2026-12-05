@@ -1,115 +1,332 @@
-<!DOCTYPE html>
+[12/5/2026 8:01 AM] A Azizi: <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پنل مدیریت | یوسف عزیزی</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>پنل مدیریت یوسف عزیزی</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px;background:#091321;color:#fff;font-family:Tahoma,Arial,sans-serif}
-main{max-width:650px;margin:35px auto;background:#142238;padding:25px;border-radius:16px}
-h1{color:#d6b56d;text-align:center;font-size:23px}
-p{color:#c5d0df;line-height:1.8}
-label{display:block;margin-top:18px;margin-bottom:7px}
-input,textarea{width:100%;padding:13px;border:1px solid #40516a;border-radius:8px;background:#091321;color:white;font:inherit}
-textarea{min-height:100px}
-button{width:100%;padding:13px;margin-top:16px;border:0;border-radius:8px;background:#c5a45e;color:#101827;font-weight:bold;font-size:16px;cursor:pointer}
-button.secondary{background:#263c59;color:white}
-.status{margin-top:15px;padding:12px;border-radius:8px;background:#091321;line-height:1.8;overflow-wrap:anywhere}
+body{
+  margin:0;padding:20px;background:#091321;color:#fff;
+  font-family:Tahoma,Arial,sans-serif
+}
+main{
+  max-width:650px;margin:30px auto;background:#142238;
+  padding:25px;border-radius:16px
+}
+h1{text-align:center;color:#d6b56d;font-size:23px}
+h2{color:#d6b56d;font-size:19px;margin-top:30px}
+p{color:#c5d0df;line-height:1.9}
+label{display:block;margin:17px 0 8px}
+input,textarea{
+  width:100%;padding:13px;border:1px solid #40516a;
+  border-radius:8px;background:#091321;color:white;
+  font:inherit
+}
+textarea{min-height:110px}
+button{
+  width:100%;padding:14px;margin-top:16px;border:0;
+  border-radius:8px;background:#c5a45e;color:#101827;
+  font-size:16px;font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5;cursor:wait}
+.secondary{background:#263c59;color:white}
+.status{
+  margin-top:18px;padding:13px;border-radius:8px;
+  background:#091321;color:#fff;line-height:1.9;
+  overflow-wrap:anywhere
+}
 .hidden{display:none}
+.small{font-size:12px;color:#aebbd0}
 </style>
 </head>
+
 <body>
 <main>
 <h1>پنل مدیریت یوسف عزیزی</h1>
-<p>ورود مدیر و مدیریت اطلاعات وب‌سایت شخصی</p>
+<p>مدیریت وب‌سایت شخصی</p>
 
 <section id="loginBox">
-<label>ایمیل مدیر</label>
-<input id="email" type="email" placeholder="ایمیل حساب Supabase">
-<label>رمز عبور</label>
-<input id="password" type="password" placeholder="رمز عبور">
-<button id="loginBtn">ورود به پنل</button>
+  <label for="email">ایمیل مدیر</label>
+  <input id="email" type="email" placeholder="ایمیل حساب Supabase">
+
+  <label for="password">رمز عبور</label>
+  <input id="password" type="password" placeholder="رمز حساب Supabase">
+
+  <button id="loginBtn" type="button">ورود به پنل مدیریت</button>
+  <div id="loginStatus" class="status">ایمیل و رمز عبور را وارد کن.</div>
 </section>
 
 <section id="adminBox" class="hidden">
-<p id="welcome">ورود موفقیت‌آمیز بود.</p>
+  <p>ورود مدیر با موفقیت انجام شد.</p>
 
-<label>شماره تماس</label>
-<input id="phone" placeholder="شماره تماس">
+  <h2>اطلاعات سایت</h2>
 
-<label>ایمیل عمومی سایت</label>
-<input id="publicEmail" type="email" placeholder="ایمیل سایت">
+  <label for="phone">شماره تماس</label>
+  <input id="phone" type="text">
 
-<label>معرفی کوتاه</label>
-<textarea id="intro" placeholder="متن معرفی سایت"></textarea>
+  <label for="publicEmail">ایمیل عمومی سایت</label>
+  <input id="publicEmail" type="email">
 
-<button id="saveBtn">ذخیره اطلاعات سایت</button>
+  <label for="intro">متن معرفی</label>
+  <textarea id="intro"></textarea>
 
-<h3>مدیریت تصاویر</h3>
-<p>تصویر موردنظر را انتخاب و بارگذاری کن.</p>
+  <button id="saveBtn" type="button">ذخیره اطلاعات</button>
 
-<label>لوگوی سایت</label>
-<input id="logoFile" type="file" accept="image/*">
-<button class="secondary" data-upload="logoFile" data-name="logo">بارگذاری لوگو</button>
+  <h2>مدیریت تصاویر</h2>
+  <p>تصاویر انتخابی در فضای ذخیره‌سازی سایت بارگذاری می‌شوند.</p>
 
-<label>تصویر پس‌زمینه</label>
-<input id="backgroundFile" type="file" accept="image/*">
-<button class="secondary" data-upload="backgroundFile" data-name="background">بارگذاری پس‌زمینه</button>
+  <label for="logoFile">لوگوی سایت</label>
+  <input id="logoFile" type="file" accept="image/*">
+  <button class="secondary uploadBtn" data-input="logoFile" data-name="logo" type="button">بارگذاری لوگو</button>
 
-<label>تصویر پروفایل</label>
-<input id="profileFile" type="file" accept="image/*">
-<button class="secondary" data-upload="profileFile" data-name="profile">بارگذاری تصویر پروفایل</button>
+  <label for="backgroundFile">تصویر پس‌زمینه</label>
+  <input id="backgroundFile" type="file" accept="image/*">
+  <button class="secondary uploadBtn" data-input="backgroundFile" data-name="background" type="button">بارگذاری پس‌زمینه</button>
 
-<div id="status" class="status">پنل آماده است.</div>
-<button id="logoutBtn" class="secondary">خروج از حساب</button>
+  <label for="profileFile">تصویر پروفایل</label>
+  <input id="profileFile" type="file" accept="image/*">
+  <button class="secondary uploadBtn" data-input="profileFile" data-name="profile" type="button">بارگذاری تصویر پروفایل</button>
+
+  <div id="adminStatus" class="status">پنل مدیریت آماده است.</div>
+  <button id="logoutBtn" class="secondary" type="button">خروج از حساب</button>
 </section>
+
+<p class="small">این پنل مخصوص مدیریت سایت شخصی یوسف عزیزی است.</p>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const SUPABASE_URL = "https://pzkgwlzubpalzbjbaftd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_uN_PrbgPkd0TccQ0N-g93Q_aj1x6Ed8";
+(function(){
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const PROJECT_URL = "https://pzkgwlzubpalzbjbaftd.supabase.co";
+const PUBLISHABLE_KEY = "sb_publishable_uN_PrbgPkd0TccQ0N-g93Q_aj1x6Ed8";
 
-const statusBox = document.getElementById("status");
-function showStatus(message){
-  statusBox.textContent = message;
+const loginBox = document.getElementById("loginBox");
+const adminBox = document.getElementById("adminBox");
+const loginStatus = document.getElementById("loginStatus");
+const adminStatus = document.getElementById("adminStatus");
+const loginBtn = document.getElementById("loginBtn");
+
+let client = null;
+
+function loginMessage(message){
+  loginStatus.textContent = message;
 }
 
-async function checkAdmin(){
-  const {data:{session}} = await db.auth.getSession();
-  if(!session) return false;
+function adminMessage(message){
+  adminStatus.textContent = message;
+}
 
-  const {data,error} = await db.rpc("is_site_admin");
-  if(error) throw error;
-  return data === true;
+function friendlyError(error){
+  return error && error.message ? error.message : String(error);
+}
+
+if(!window.supabase || !window.supabase.createClient){
+  loginMessage("کتابخانه اتصال بارگذاری نشد. اینترنت را بررسی و صفحه را تازه‌سازی کن.");
+  loginBtn.disabled = true;
+  return;
+}
+[12/5/2026 8:01 AM] A Azizi: try{
+  client = window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY);
+}catch(error){
+  loginMessage("خطا در راه‌اندازی اتصال: " + friendlyError(error));
+  loginBtn.disabled = true;
+  return;
+}
+
+async function isAdmin(){
+  const result = await client.rpc("is_site_admin");
+
+  if(result.error) throw result.error;
+
+  return result.data === true;
 }
 
 async function loadContent(){
-  const {data,error} = await db
+  const result = await client
     .from("site_content")
     .select("content")
     .eq("id",1)
     .single();
 
-  if(error) throw error;
+  if(result.error) throw result.error;
 
-  const content = data.content || {};
-  document.getElementById("phone").value = content.phone || "0751 224 5704";
-  document.getElementById("publicEmail").value = content.email || "yosefazizi557@gmail.com";
-  document.getElementById("intro").value = content.intro || "";
+  const content = result.data.content || {};
+
+  document.getElementById("phone").value =
+    content.phone || "0751 224 5704";
+
+  document.getElementById("publicEmail").value =
+    content.email || "yosefazizi557@gmail.com";
+
+  document.getElementById("intro").value =
+    content.intro || "";
 }
 
-document.getElementById("loginBtn").addEventListener("click", async()=>{
+loginBtn.addEventListener("click",async function(){
+
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
   if(!email || !password){
-    alert("ایمیل و رمز عبور را وارد کن.");
+    loginMessage("لطفاً ایمیل و رمز عبور را وارد کن.");
     return;
   }
 
-  showLoginStatus("در حال بررسی اطلاعات...");
-  const {error} = await db.auth.signInWithPassword({email,password});
+  loginBtn.disabled = true;
+  loginMessage("در حال بررسی اطلاعات ورود...");
+
+  try{
+    const result = await client.auth.signInWithPassword({
+      email:email,
+      password:password
+    });
+
+    if(result.error) throw result.error;
+
+    loginMessage("ورود انجام شد؛ در حال بررسی دسترسی مدیر...");
+
+    const allowed = await isAdmin();
+
+    if(!allowed){
+      await client.auth.signOut();
+      throw new Error("این حساب در فهرست مدیران سایت ثبت نشده است.");
+    }
+
+    await loadContent();
+
+    loginBox.classList.add("hidden");
+    adminBox.classList.remove("hidden");
+
+    adminMessage("ورود موفق بود. می‌توانی اطلاعات سایت را مدیریت کنی.");
+
+  }catch(error){
+    loginMessage("خطا: " + friendlyError(error));
+  }finally{
+    loginBtn.disabled = false;
+  }
+});
+
+document.getElementById("saveBtn").addEventListener("click",async function(){
+
+  const button = this;
+  button.disabled = true;
+  adminMessage("در حال ذخیره اطلاعات...");
+
+  try{
+    if(!await isAdmin()) throw new Error("دسترسی مدیر تأیید نشد.");
+
+    const content = {
+      phone:document.getElementById("phone").value.trim(),
+      email:document.getElementById("publicEmail").value.trim(),
+      intro:document.getElementById("intro").value.trim()
+    };
+
+    const result = await client
+      .from("site_content")
+      .update({
+        content:content,
+        updated_at:new Date().toISOString()
+      })
+      .eq("id",1);
+
+    if(result.error) throw result.error;
+
+    adminMessage("اطلاعات با موفقیت ذخیره شد.");
+
+  }catch(error){
+    adminMessage("خطا در ذخیره: " + friendlyError(error));
+  }finally{
+    button.disabled = false;
+  }
+});
+
+document.querySelectorAll(".uploadBtn").forEach(function(button){
+
+  button.addEventListener("click",async function(){
+
+    button.disabled = true;
+
+    try{
+      if(!await isAdmin()) throw new Error("دسترسی مدیر تأیید نشد.");
+
+      const input = document.getElementById(button.dataset.input);
+      const file = input.files[0];
+
+      if(!file) throw new Error("ابتدا یک تصویر انتخاب کن.");
+
+      if(!file.type.startsWith("image/")){
+        throw new Error("فقط فایل تصویری مجاز است.");
+      }
+
+      if(file.size > 10 * 1024 * 1024){
+        throw new Error("حجم تصویر باید کمتر از ۱۰ مگابایت باشد.");
+      }
+
+      const extension = file.name.split(".").pop().toLowerCase();
+      const allowed = ["jpg","jpeg","png","webp","gif"];
+
+      if(!allowed.includes(extension)){
+        throw new Error("فرمت تصویر پشتیبانی نمی‌شود.");
+      }
+
+      const path = button.dataset.name + "-" +
+        Date.now() + "." + extension;
+
+      adminMessage("در حال بارگذاری تصویر...");
+
+      const upload = await client.storage
+        .from("site-media")
+        .upload(path,file,{upsert:false});
+
+      if(upload.error) throw upload.error;
+
+      const publicResult = client.storage
+        .from("site-media")
+        .getPublicUrl(path);
+
+      const imageUrl = publicResult.data.publicUrl;
+[12/5/2026 8:01 AM] A Azizi: const read = await client
+        .from("site_content")
+        .select("content")
+        .eq("id",1)
+        .single();
+
+      if(read.error) throw read.error;
+
+      const content = read.data.content || {};
+      content[button.dataset.name + "Url"] = imageUrl;
+
+      const save = await client
+        .from("site_content")
+        .update({
+          content:content,
+          updated_at:new Date().toISOString()
+        })
+        .eq("id",1);
+
+      if(save.error) throw save.error;
+
+      adminMessage("تصویر بارگذاری شد و نشانی آن ذخیره شد.");
+      input.value = "";
+
+    }catch(error){
+      adminMessage("خطا: " + friendlyError(error));
+    }finally{
+      button.disabled = false;
+    }
+  });
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async function(){
+  await client.auth.signOut();
+  location.reload();
+});
+
+})();
+</script>
+</body>
+</html>
